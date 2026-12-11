@@ -1,6 +1,8 @@
 SMARTLIB — PAKET INTEGRASI REVISION 3
 Penanggung jawab: Margaretha Surung
 Branch: feature/backend-integration
+Penanggung jawab: Rosvirgini Kuklirip
+Branch: feature/database-qa
 
 Paket ini adalah pembagian file dari satu source final yang sudah ada, bukan bukti bahwa setiap file awalnya dibuat sendiri oleh penanggung jawab. Gunakan akun GitHub masing-masing dan lakukan review/validasi atau perbaikan nyata sebelum commit. Jangan mengubah author atau tanggal commit untuk mengarang riwayat.
 
@@ -15,6 +17,14 @@ Paket ini adalah pembagian file dari satu source final yang sudah ada, bukan buk
 9. git diff --cached --stat
 10. git commit -m "feat: integrate SmartLib backend and configuration"
 11. git push -u origin feature/backend-integration
+4. git switch -c feature/database-qa origin/develop
+5. Salin ISI folder SOURCE dari paket ini ke root clone (bukan folder SOURCE-nya). Jangan unggah ZIP atau panduan ini ke repo. File tersembunyi .gitignore dan .env.example juga harus ikut bila ada.
+6. Review schema, migrasi, README, dan QA. Gunakan database demo terpisah, jangan reset database aktif. Setelah integrasi jalankan python3 tools/smoke_local.py, node tools/test_frontend.cjs jika Node tersedia, dan baca FINAL_QA.md sebelum UAT damage/payment. Catat hasil aktual dan rapikan dokumentasi bila menemukan ketidaksesuaian.
+7. Periksa git status dan git diff; stage hanya file paket/hasil revisi yang dimaksud.
+8. git add -- database.sql database_local_demo.sql database_upgrade_catalog.sql database_upgrade_loan_lifecycle.sql database_upgrade_member_features.sql database_upgrade_payments.sql database_upgrade_v4_procurement.sql tools/smoke_local.py tools/test_frontend.cjs tools/uat_damage_payment.py README.md START_HERE.md FINAL_QA.md QA_FRONTEND.json
+9. git diff --cached --stat
+10. git commit -m "feat: integrate MySQL schema, QA tools and documentation"
+11. git push -u origin feature/database-qa
 12. Buat Pull Request dengan base develop; tulis bagian yang direview dan hasil tes aktual. Minta review anggota lain. Gunakan Create a merge commit bila tersedia.
 
 Catatan: jika repository sudah berisi file yang sama, tidak perlu commit kosong atau menghapus riwayat. Buat perubahan nyata dari hasil review, tes, atau dokumentasi lalu commit perubahan tersebut. Jangan push backup database aktual, .env, password, token, atau data pribadi.
@@ -26,3 +36,17 @@ maintenance.php
 .env.example
 .gitignore
 MASTER_PROMPT_FINAL.md
+database.sql
+database_local_demo.sql
+database_upgrade_catalog.sql
+database_upgrade_loan_lifecycle.sql
+database_upgrade_member_features.sql
+database_upgrade_payments.sql
+database_upgrade_v4_procurement.sql
+tools/smoke_local.py
+tools/test_frontend.cjs
+tools/uat_damage_payment.py
+README.md
+START_HERE.md
+FINAL_QA.md
+QA_FRONTEND.json
