@@ -1,0 +1,63 @@
+{
+  "kind": "Node VM actual frontend functions with stubbed DOM/API; not live database",
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "test": "Recommendation aku mau buku yang menceritakan masa 19988 itu apa ya lupa namanya",
+      "status": "PASS"
+    },
+    {
+      "test": "Recommendation reformasi 1998",
+      "status": "PASS"
+    },
+    {
+      "test": "Recommendation laut bercerta",
+      "status": "PASS"
+    },
+    {
+      "test": "Recommendation Leila S. Chudori",
+      "status": "PASS"
+    },
+    {
+      "test": "Exact numeric title",
+      "status": "PASS"
+    },
+    {
+      "test": "Unmatched query does not produce random result",
+      "status": "PASS"
+    },
+    {
+      "test": "Favorite counts clarify stock",
+      "status": "PASS"
+    },
+    {
+      "test": "Journal counts unique completed books",
+      "status": "PASS"
+    },
+    {
+      "test": "Member card has copy action",
+      "status": "PASS"
+    },
+    {
+      "test": "Payment modal selects valid fine id",
+      "status": "PASS"
+    },
+    {
+      "test": "Multiple fines chooser",
+      "status": "PASS"
+    },
+    {
+      "test": "Paid fine not offered",
+      "status": "PASS"
+    },
+    {
+      "test": "Negative status overrides generic green",
+      "status": "PASS"
+    },
+    {
+      "test": "Notification shows current balance",
+      "status": "PASS"
+    }
+  ]
+}
