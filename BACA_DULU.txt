@@ -1,4 +1,6 @@
 SMARTLIB — PAKET INTEGRASI REVISION 3
+Penanggung jawab: Margaretha Surung
+Branch: feature/backend-integration
 Penanggung jawab: Rosvirgini Kuklirip
 Branch: feature/database-qa
 
@@ -7,6 +9,14 @@ Paket ini adalah pembagian file dari satu source final yang sudah ada, bukan buk
 1. Terima undangan collaborator dari pemilik repo smartlib.
 2. Clone repository ke folder baru (jangan gunakan workspace live demo). Pastikan remote dan email Git benar.
 3. git fetch origin
+4. git switch -c feature/backend-integration origin/develop
+5. Salin ISI folder SOURCE dari paket ini ke root clone (bukan folder SOURCE-nya). Jangan unggah ZIP atau panduan ini ke repo. File tersembunyi .gitignore dan .env.example juga harus ikut bila ada.
+6. Review autentikasi, RBAC, API transaksi, dan konfigurasi environment. Jalankan php -l api.php, php -l config.php, php -l maintenance.php. Setelah integrasi, jalankan smoke test dengan database demo. Catat hasil sebenarnya, bukan klaim pengujian yang belum dilakukan.
+7. Periksa git status dan git diff; stage hanya file paket/hasil revisi yang dimaksud.
+8. git add -- api.php config.php maintenance.php .env.example .gitignore MASTER_PROMPT_FINAL.md
+9. git diff --cached --stat
+10. git commit -m "feat: integrate SmartLib backend and configuration"
+11. git push -u origin feature/backend-integration
 4. git switch -c feature/database-qa origin/develop
 5. Salin ISI folder SOURCE dari paket ini ke root clone (bukan folder SOURCE-nya). Jangan unggah ZIP atau panduan ini ke repo. File tersembunyi .gitignore dan .env.example juga harus ikut bila ada.
 6. Review schema, migrasi, README, dan QA. Gunakan database demo terpisah, jangan reset database aktif. Setelah integrasi jalankan python3 tools/smoke_local.py, node tools/test_frontend.cjs jika Node tersedia, dan baca FINAL_QA.md sebelum UAT damage/payment. Catat hasil aktual dan rapikan dokumentasi bila menemukan ketidaksesuaian.
@@ -20,6 +30,12 @@ Paket ini adalah pembagian file dari satu source final yang sudah ada, bukan buk
 Catatan: jika repository sudah berisi file yang sama, tidak perlu commit kosong atau menghapus riwayat. Buat perubahan nyata dari hasil review, tes, atau dokumentasi lalu commit perubahan tersebut. Jangan push backup database aktual, .env, password, token, atau data pribadi.
 
 File paket:
+api.php
+config.php
+maintenance.php
+.env.example
+.gitignore
+MASTER_PROMPT_FINAL.md
 database.sql
 database_local_demo.sql
 database_upgrade_catalog.sql
