@@ -1,0 +1,28 @@
+SMARTLIB — PAKET INTEGRASI REVISION 3
+Penanggung jawab: Margaretha Surung
+Branch: feature/backend-integration
+
+Paket ini adalah pembagian file dari satu source final yang sudah ada, bukan bukti bahwa setiap file awalnya dibuat sendiri oleh penanggung jawab. Gunakan akun GitHub masing-masing dan lakukan review/validasi atau perbaikan nyata sebelum commit. Jangan mengubah author atau tanggal commit untuk mengarang riwayat.
+
+1. Terima undangan collaborator dari pemilik repo smartlib.
+2. Clone repository ke folder baru (jangan gunakan workspace live demo). Pastikan remote dan email Git benar.
+3. git fetch origin
+4. git switch -c feature/backend-integration origin/develop
+5. Salin ISI folder SOURCE dari paket ini ke root clone (bukan folder SOURCE-nya). Jangan unggah ZIP atau panduan ini ke repo. File tersembunyi .gitignore dan .env.example juga harus ikut bila ada.
+6. Review autentikasi, RBAC, API transaksi, dan konfigurasi environment. Jalankan php -l api.php, php -l config.php, php -l maintenance.php. Setelah integrasi, jalankan smoke test dengan database demo. Catat hasil sebenarnya, bukan klaim pengujian yang belum dilakukan.
+7. Periksa git status dan git diff; stage hanya file paket/hasil revisi yang dimaksud.
+8. git add -- api.php config.php maintenance.php .env.example .gitignore MASTER_PROMPT_FINAL.md
+9. git diff --cached --stat
+10. git commit -m "feat: integrate SmartLib backend and configuration"
+11. git push -u origin feature/backend-integration
+12. Buat Pull Request dengan base develop; tulis bagian yang direview dan hasil tes aktual. Minta review anggota lain. Gunakan Create a merge commit bila tersedia.
+
+Catatan: jika repository sudah berisi file yang sama, tidak perlu commit kosong atau menghapus riwayat. Buat perubahan nyata dari hasil review, tes, atau dokumentasi lalu commit perubahan tersebut. Jangan push backup database aktual, .env, password, token, atau data pribadi.
+
+File paket:
+api.php
+config.php
+maintenance.php
+.env.example
+.gitignore
+MASTER_PROMPT_FINAL.md
